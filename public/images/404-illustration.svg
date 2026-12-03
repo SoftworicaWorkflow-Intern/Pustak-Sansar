@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" fill="none">
+  <rect width="420" height="280" rx="20" fill="#FCF9F0"/>
+  <circle cx="210" cy="112" r="56" fill="#C8302B" opacity="0.9"/>
+  <path d="M90 185L165 92L215 148L258 102L330 185H90Z" fill="#0B3560"/>
+  <path d="M165 92L188 128L170 120L154 134L165 92Z" fill="#FCF9F0" opacity="0.9"/>
+  <path d="M258 102L277 131L261 124L246 136L258 102Z" fill="#FCF9F0" opacity="0.9"/>
+  <path d="M110 198C155 184 190 192 210 206C230 192 265 184 310 198L302 228C262 215 230 222 210 234C190 222 158 215 118 228L110 198Z" fill="#0B3560"/>
+  <path d="M122 204C160 194 188 200 206 212V226C188 215 160 210 126 220L122 204Z" fill="#FCF9F0"/>
+  <path d="M298 204C260 194 232 200 214 212V226C232 215 260 210 294 220L298 204Z" fill="#FCF9F0"/>
+  <text x="210" y="262" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#0B3560" letter-spacing="3">PUSTAK SANSAR • ४०४</text>
+</svg>

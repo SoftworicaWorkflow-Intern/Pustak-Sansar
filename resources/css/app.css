@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: #FCF9F0;
+        color: #1A1F2B;
+    }
+
+    body {
+        @apply bg-brand-cream text-brand-ink font-sans antialiased selection:bg-brand-navy selection:text-white;
+    }
+
+    h1, h2, h3, h4 {
+        @apply text-brand-navy;
+    }
+}
+
+@layer components {
+    .book-card-3d {
+        perspective: 1000px;
+    }
+
+    .book-cover-tilt {
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        transform-style: preserve-3d;
+    }
+
+    .book-card-3d:hover .book-cover-tilt {
+        transform: translateY(-4px) rotateY(-6deg) scale(1.015);
+        box-shadow: 0 20px 30px -10px rgba(11, 53, 96, 0.26), -6px 8px 14px -6px rgba(11, 53, 96, 0.14);
+    }
+
+    .heading-accent {
+        @apply relative inline-block pb-2.5;
+    }
+
+    .heading-accent::after {
+        content: '';
+        @apply absolute left-0 bottom-0 h-[3px] w-16 rounded-full bg-brand-red;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-red px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#ad2520] focus:outline-none focus:ring-2 focus:ring-brand-red focus:ring-offset-2 focus:ring-offset-brand-cream disabled:opacity-60;
+    }
+
+    .btn-navy {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-navy px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#082849] focus:outline-none focus:ring-2 focus:ring-brand-navy focus:ring-offset-2 focus:ring-offset-brand-cream disabled:opacity-60;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg border border-brand-navy/25 bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy transition hover:border-brand-navy hover:bg-brand-navy/5 focus:outline-none focus:ring-2 focus:ring-brand-navy/30;
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
