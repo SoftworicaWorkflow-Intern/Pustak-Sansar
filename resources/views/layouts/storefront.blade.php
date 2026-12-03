@@ -84,104 +84,30 @@
         </div>
     </div>
 
-    <!-- Sticky Compact Header -->
+    <!-- Sticky Single-Row Navbar -->
     <header x-data="{ mobileOpen: false, megaOpen: false }" class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur border-b border-brand-navy/10 shadow-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between gap-4 h-16">
+            <div class="flex items-center justify-between gap-3 lg:gap-4 h-16 sm:h-20">
                 <!-- Brand Logo -->
                 <a href="{{ route('home') }}" class="flex items-center gap-2 shrink-0 py-1">
-                    <img src="{{ asset('images/logo-icon.png') }}" alt="Pustak Sansar" class="h-11 w-11 rounded-md object-contain sm:hidden">
-                    <img src="{{ asset('images/logo.png') }}" alt="पुस्तक संसार • Pustak Sansar" class="hidden sm:block h-14 w-auto object-contain rounded">
+                    <img src="{{ asset('images/logo-icon.png') }}" alt="Pustak Sansar" class="h-12 w-12 rounded-md object-contain sm:hidden">
+                    <img src="{{ asset('images/logo.png') }}" alt="पुस्तक संसार • Pustak Sansar" class="hidden sm:block h-16 lg:h-[72px] w-auto object-contain rounded">
                     <div class="sm:hidden leading-tight">
                         <span class="block font-bold text-brand-navy text-sm">पुस्तक संसार</span>
                         <span class="block text-[9px] tracking-widest uppercase text-brand-ink/70">Pustak Sansar</span>
                     </div>
                 </a>
 
-                <!-- Minimal Live Search Bar -->
-                <div class="hidden md:block flex-1 max-w-md relative"
-                     x-data="{
-                        query: '{{ request('q') }}',
-                        results: [],
-                        open: false,
-                        loading: false,
-                        async search() {
-                            if (this.query.trim().length < 2) { this.results = []; this.open = false; return; }
-                            this.loading = true;
-                            try {
-                                const res = await fetch('{{ route('api.search.suggestions') }}?q=' + encodeURIComponent(this.query));
-                                this.results = await res.json();
-                                this.open = true;
-                            } catch (e) { this.results = []; }
-                            this.loading = false;
-                        }
-                     }"
-                     @click.outside="open = false">
-                    <form action="{{ route('shop.index') }}" method="GET" class="relative">
-                        <input
-                            type="search"
-                            name="q"
-                            x-model="query"
-                            @input.debounce.250ms="search()"
-                            @focus="if (results.length) open = true"
-                            placeholder="{{ __('Search books, authors, ISBN...') }}"
-                            class="w-full rounded-full border-brand-navy/15 bg-white/95 pl-4 pr-10 py-1.5 text-xs sm:text-sm text-brand-ink placeholder:text-brand-ink/45 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy"
-                        >
-                        <button type="submit" aria-label="Search" class="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-brand-navy hover:text-brand-red transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                        </button>
-                    </form>
-
-                    <!-- Live Search Suggestions Dropdown -->
-                    <div x-show="open" x-cloak class="absolute left-0 right-0 mt-1.5 bg-white rounded-xl shadow-xl border border-brand-navy/10 overflow-hidden z-50">
-                        <template x-if="results.length === 0 && !loading">
-                            <div class="px-4 py-3 text-sm text-brand-ink/60">{{ __('No matching books found.') }}</div>
-                        </template>
-                        <template x-for="item in results" :key="item.url">
-                            <a :href="item.url" class="flex items-center gap-3 px-4 py-2 hover:bg-brand-cream transition border-b border-brand-navy/5 last:border-none">
-                                <img :src="item.thumb" :alt="item.title" class="w-8 h-11 object-cover rounded shadow-sm bg-brand-cream">
-                                <div class="min-w-0 flex-1">
-                                    <p class="text-sm font-semibold text-brand-navy truncate" x-text="item.title"></p>
-                                    <p class="text-xs text-brand-ink/60 truncate" x-text="item.author + (item.isbn ? ' • ' + item.isbn : '')"></p>
-                                </div>
-                                <span class="text-xs font-bold text-brand-red shrink-0" x-text="item.price"></span>
-                            </a>
-                        </template>
-                    </div>
-                </div>
-
-                <!-- Right Controls -->
-                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                    <a href="{{ route('orders.track') }}" class="hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-brand-navy hover:text-brand-red transition px-2 py-1">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
-                        <span>{{ __('Order Tracking') }}</span>
-                    </a>
-
-                    <a href="{{ route('cart.index') }}" class="relative inline-flex items-center gap-1.5 rounded-full bg-brand-navy px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-red transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-                        <span class="hidden sm:inline">{{ __('Cart') }}</span>
-                        <span class="inline-flex items-center justify-center min-w-[18px] h-4 px-1 rounded-full bg-brand-red text-white text-[10px] font-bold">
-                            {{ ne_num($cartCount) }}
-                        </span>
-                    </a>
-
-                    <button @click="mobileOpen = !mobileOpen" type="button" aria-label="Menu" class="md:hidden p-1.5 rounded-lg text-brand-navy hover:bg-brand-navy/10">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Compact Navigation Bar -->
-            <nav class="hidden md:flex items-center justify-between border-t border-brand-navy/5 h-9 text-[13px] font-medium">
-                <div class="flex items-center gap-5">
+                <!-- Center Navigation Links -->
+                <nav class="hidden lg:flex flex-1 items-center justify-center gap-3.5 xl:gap-5 text-[13px] font-medium whitespace-nowrap">
                     <div class="relative" @mouseenter="megaOpen = true" @mouseleave="megaOpen = false">
-                        <button @click="megaOpen = !megaOpen" type="button" class="inline-flex items-center gap-1 text-brand-navy hover:text-brand-red font-semibold py-1">
+                        <button @click="megaOpen = !megaOpen" type="button" class="inline-flex items-center gap-1 text-brand-navy hover:text-brand-red font-semibold py-2">
                             <span>{{ __('Categories') }}</span>
                             <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                         </button>
 
                         <!-- Mega Menu Dropdown -->
-                        <div x-show="megaOpen" x-cloak x-transition class="absolute left-0 top-full w-[620px] bg-white rounded-xl shadow-2xl border border-brand-navy/10 p-5 z-50">
+                        <div x-show="megaOpen" x-cloak x-transition class="absolute left-0 top-full w-[620px] bg-white rounded-xl shadow-2xl border border-brand-navy/10 p-5 z-50 whitespace-normal">
                             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                                 @foreach($navCategories ?? [] as $cat)
                                     <a href="{{ route('categories.show', $cat) }}" class="flex flex-col rounded-lg p-2.5 hover:bg-brand-cream transition">
@@ -203,16 +129,80 @@
                     <a href="{{ route('events.index') }}" class="hover:text-brand-red transition {{ request()->routeIs('events.*') ? 'text-brand-red font-semibold' : 'text-brand-navy/85' }}">{{ __('Events') }}</a>
                     <a href="{{ route('manuscripts.create') }}" class="hover:text-brand-red transition {{ request()->routeIs('manuscripts.*') ? 'text-brand-red font-semibold' : 'text-brand-navy/85' }}">{{ __('Submit Manuscript') }}</a>
                     <a href="{{ route('contact.show') }}" class="hover:text-brand-red transition {{ request()->routeIs('contact.*') ? 'text-brand-red font-semibold' : 'text-brand-navy/85' }}">{{ __('Contact') }}</a>
+                </nav>
+
+                <!-- Right Controls: Search + Cart -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <!-- Minimal Live Search Bar -->
+                    <div class="hidden md:block w-52 lg:w-44 xl:w-60 relative"
+                         x-data="{
+                            query: '{{ request('q') }}',
+                            results: [],
+                            open: false,
+                            loading: false,
+                            async search() {
+                                if (this.query.trim().length < 2) { this.results = []; this.open = false; return; }
+                                this.loading = true;
+                                try {
+                                    const res = await fetch('{{ route('api.search.suggestions') }}?q=' + encodeURIComponent(this.query));
+                                    this.results = await res.json();
+                                    this.open = true;
+                                } catch (e) { this.results = []; }
+                                this.loading = false;
+                            }
+                         }"
+                         @click.outside="open = false">
+                        <form action="{{ route('shop.index') }}" method="GET" class="relative">
+                            <input
+                                type="search"
+                                name="q"
+                                x-model="query"
+                                @input.debounce.250ms="search()"
+                                @focus="if (results.length) open = true"
+                                placeholder="{{ __('Search books, authors, ISBN...') }}"
+                                class="w-full rounded-full border-brand-navy/15 bg-white/95 pl-3.5 pr-9 py-1.5 text-xs sm:text-sm text-brand-ink placeholder:text-brand-ink/45 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy"
+                            >
+                            <button type="submit" aria-label="Search" class="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-brand-navy hover:text-brand-red transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            </button>
+                        </form>
+
+                        <!-- Live Search Suggestions Dropdown -->
+                        <div x-show="open" x-cloak class="absolute right-0 mt-1.5 w-72 sm:w-80 bg-white rounded-xl shadow-xl border border-brand-navy/10 overflow-hidden z-50">
+                            <template x-if="results.length === 0 && !loading">
+                                <div class="px-4 py-3 text-sm text-brand-ink/60">{{ __('No matching books found.') }}</div>
+                            </template>
+                            <template x-for="item in results" :key="item.url">
+                                <a :href="item.url" class="flex items-center gap-3 px-4 py-2 hover:bg-brand-cream transition border-b border-brand-navy/5 last:border-none">
+                                    <img :src="item.thumb" :alt="item.title" class="w-8 h-11 object-cover rounded shadow-sm bg-brand-cream">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-sm font-semibold text-brand-navy truncate" x-text="item.title"></p>
+                                        <p class="text-xs text-brand-ink/60 truncate" x-text="item.author + (item.isbn ? ' • ' + item.isbn : '')"></p>
+                                    </div>
+                                    <span class="text-xs font-bold text-brand-red shrink-0" x-text="item.price"></span>
+                                </a>
+                            </template>
+                        </div>
+                    </div>
+
+                    <a href="{{ route('cart.index') }}" class="relative inline-flex items-center gap-1.5 rounded-full bg-brand-navy px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-red transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        <span class="hidden sm:inline">{{ __('Cart') }}</span>
+                        <span class="inline-flex items-center justify-center min-w-[18px] h-4 px-1 rounded-full bg-brand-red text-white text-[10px] font-bold">
+                            {{ ne_num($cartCount) }}
+                        </span>
+                    </a>
+
+                    <button @click="mobileOpen = !mobileOpen" type="button" aria-label="Menu" class="lg:hidden p-1.5 rounded-lg text-brand-navy hover:bg-brand-navy/10">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
                 </div>
-                <span class="text-[11px] text-brand-gold font-medium hidden lg:inline">
-                    {{ __('Nepali Books • Better Tomorrows') }}
-                </span>
-            </nav>
+            </div>
         </div>
 
         <!-- Mobile Drawer -->
-        <div x-show="mobileOpen" x-cloak class="md:hidden border-t border-brand-navy/10 bg-white px-4 py-4 space-y-3">
-            <form action="{{ route('shop.index') }}" method="GET" class="flex gap-2">
+        <div x-show="mobileOpen" x-cloak class="lg:hidden border-t border-brand-navy/10 bg-white px-4 py-4 space-y-3">
+            <form action="{{ route('shop.index') }}" method="GET" class="flex md:hidden gap-2">
                 <input type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('Search books, authors, ISBN...') }}" class="w-full rounded-lg border-brand-navy/20 text-sm">
                 <button type="submit" class="btn-navy px-3 py-2 text-xs">{{ __('Go') }}</button>
             </form>
@@ -222,7 +212,6 @@
                 <a href="{{ route('blog.index') }}" class="py-1.5 text-brand-navy">{{ __('Blog') }}</a>
                 <a href="{{ route('events.index') }}" class="py-1.5 text-brand-navy">{{ __('Events') }}</a>
                 <a href="{{ route('manuscripts.create') }}" class="py-1.5 text-brand-red font-semibold">{{ __('Submit Manuscript') }}</a>
-                <a href="{{ route('orders.track') }}" class="py-1.5 text-brand-navy">{{ __('Order Tracking') }}</a>
                 <a href="{{ route('pages.show', 'about-us') }}" class="py-1.5 text-brand-navy">{{ __('About Us') }}</a>
                 <a href="{{ route('contact.show') }}" class="py-1.5 text-brand-navy">{{ __('Contact') }}</a>
             </div>
